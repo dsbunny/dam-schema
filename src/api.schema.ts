@@ -5,7 +5,7 @@ import * as z from "zod";
 import { dsbunnyRegistry } from '@dsbunny/zod-registry';
 import { ErrorResponseSchema } from "@dsbunny/error-schema";
 import { JsonPatchOperationSchema } from '@dsbunny/patch-schema';
-import { AssetSchema } from './asset.schema.js';
+import { AssetSchema, DerivedAssetSchema } from './asset.schema.js';
 import {
 	PresignedIndexedUrlSchema,
 	PresignedUrlSchema,
@@ -38,6 +38,34 @@ export const ListAssetsResponseSchema = z.object({
 	description: 'List assets response schema',
 });
 export type ListAssetsResponse = z.infer<typeof ListAssetsResponseSchema>;
+
+export const ListDerivedAssetsResponseSchema = z.object({
+	'@type': z.literal('ListDerivedAssetsResponse'),
+	derived_assets: z.array(DerivedAssetSchema),
+}).register(dsbunnyRegistry, {
+	id: 'ListDerivedAssetsResponseSchema',
+	description: 'Active derived assets for an asset',
+});
+export type ListDerivedAssetsResponse = z.infer<typeof ListDerivedAssetsResponseSchema>;
+
+export const FindDerivedAssetBodySchema = z.object({
+	'@type': z.literal('FindDerivedAssetRequest'),
+	content_type: DerivedAssetSchema.shape.content_type,
+	filters: DerivedAssetSchema.shape.filters,
+}).register(dsbunnyRegistry, {
+	id: 'FindDerivedAssetRequestSchema',
+	description: 'Find a derived asset by content type and filters',
+});
+export type FindDerivedAssetBody = z.infer<typeof FindDerivedAssetBodySchema>;
+
+export const FindDerivedAssetResponseSchema = z.object({
+	'@type': z.literal('FindDerivedAssetResponse'),
+	derived_asset_id: z.uuid().nullable(),
+}).register(dsbunnyRegistry, {
+	id: 'FindDerivedAssetResponseSchema',
+	description: 'The ID of the matching active derived asset, or null',
+});
+export type FindDerivedAssetResponse = z.infer<typeof FindDerivedAssetResponseSchema>;
 
 export const ListDeletedAssetsRequestSchema = z.object({
 	'@type': z.literal('ListDeletedAssetsRequest'),
@@ -602,6 +630,26 @@ export const CreateAssetFromUploadVersionResponseSchema = z.object({
 	description: 'Create asset from upload version response schema',
 });
 export type CreateAssetFromUploadVersionResponse = z.infer<typeof CreateAssetFromUploadVersionResponseSchema>;
+
+export const CreateDerivedAssetFromUploadBodySchema = z.object({
+	'@type': z.literal('CreateDerivedAssetFromUploadRequest'),
+	source_version: DerivedAssetSchema.shape.source_version,
+	content_type: DerivedAssetSchema.shape.content_type,
+	filters: DerivedAssetSchema.shape.filters,
+}).register(dsbunnyRegistry, {
+	id: 'CreateDerivedAssetFromUploadRequestSchema',
+	description: 'Create a derived asset from an upload',
+});
+export type CreateDerivedAssetFromUploadBody = z.infer<typeof CreateDerivedAssetFromUploadBodySchema>;
+
+export const CreateDerivedAssetFromUploadResponseSchema = z.object({
+	'@type': z.literal('CreateDerivedAssetFromUploadResponse'),
+	derived_asset: DerivedAssetSchema,
+}).register(dsbunnyRegistry, {
+	id: 'CreateDerivedAssetFromUploadResponseSchema',
+	description: 'Create derived asset from upload response schema',
+});
+export type CreateDerivedAssetFromUploadResponse = z.infer<typeof CreateDerivedAssetFromUploadResponseSchema>;
 // #endregion
 
 // #region API
@@ -611,6 +659,7 @@ export const DamAssetRequestSchema = z.union([
 	GetAssetSuggestionsRequestSchema,
 	GetAssetAvailabilityRequestSchema,
 	GetAssetRequestSchema,
+	FindDerivedAssetBodySchema,
 	DeleteAssetRequestSchema,
 	RecoverAssetBodySchema,
 	GetAssetDownloadLocationRequestSchema,
@@ -637,6 +686,7 @@ export const DamUploadRequestSchema = z.union([
 	UploadPollRequestSchema,
 	CreateAssetFromUploadBodySchema,
 	CreateAssetFromUploadVersionBodySchema,
+	CreateDerivedAssetFromUploadBodySchema,
 ]).register(dsbunnyRegistry, {
 	id: 'DamUploadRequestSchema',
 	description: 'DAM upload request schema',
@@ -652,7 +702,7 @@ export const DamRequestSchema = z.union([
 });
 export type DamRequest = z.infer<typeof DamRequestSchema>;
 
-export const DamAssetResponseSchema = z.union([
+const DamStandardAssetResponseSchema = z.union([
 	ListAssetsResponseSchema,
 	ListDeletedAssetsResponseSchema,
 	GetAssetSuggestionsResponseSchema,
@@ -667,6 +717,13 @@ export const DamAssetResponseSchema = z.union([
 	GetAssetPosterResponseSchema,
 	GetAssetThumbnailResponseSchema,
 	ErrorResponseSchema,
+]);
+export const DamAssetResponseSchema: z.ZodType<
+	z.infer<typeof DamStandardAssetResponseSchema> | ListDerivedAssetsResponse | FindDerivedAssetResponse
+> = z.union([
+	DamStandardAssetResponseSchema,
+	ListDerivedAssetsResponseSchema,
+	FindDerivedAssetResponseSchema,
 ]).register(dsbunnyRegistry, {
 	id: 'DamAssetResponseSchema',
 	description: 'DAM asset response schema'
@@ -685,6 +742,7 @@ export const DamUploadResponseSchema = z.union([
 	UploadPollResponseSchema,
 	CreateAssetFromUploadResponseSchema,
 	CreateAssetFromUploadVersionResponseSchema,
+	CreateDerivedAssetFromUploadResponseSchema,
 	ErrorResponseSchema,
 ]).register(dsbunnyRegistry, {
 	id: 'DamUploadResponseSchema',
@@ -707,6 +765,15 @@ export const AssetIdParamsSchema = z.object({ assetId: z.string() }).register(ds
 	description: 'AssetIdParams schema',
 });
 export type AssetIdParams = z.infer<typeof AssetIdParamsSchema>;
+
+export const DerivedAssetParamsSchema = z.object({
+	assetId: z.string(),
+	derivedAssetId: z.uuid(),
+}).register(dsbunnyRegistry, {
+	id: 'DerivedAssetParamsSchema',
+	description: 'Source and derived asset IDs',
+});
+export type DerivedAssetParams = z.infer<typeof DerivedAssetParamsSchema>;
 
 export const AssetVersionParamsSchema = z.object({ assetId: z.string(), versionNumber: z.string() }).register(dsbunnyRegistry, {
 	id: 'AssetVersionParamsSchema',

@@ -2,6 +2,7 @@
 import * as z from "zod";
 import { dsbunnyRegistry } from '@dsbunny/zod-registry';
 import { AnimatedPosterMetadataSchema, MetadataSchema, MetadataMetadataSchema, PosterMetadataSchema, PosterSeriesMetadataSchema, PrevueMetadataSchema, TileSeriesMetadataMetadataSchema, } from '@dsbunny/metadata-schema';
+import { TranscoderThreeFilterSchema } from '@dsbunny/transcoder-three-schema';
 import { RobustTask } from "@dsbunny/robust-task-schema";
 import { PosterAnalysisSchema } from './poster-analysis.schema.js';
 import { TranscodeTaskStateSchema } from "./transcode.schema.js";
@@ -143,5 +144,46 @@ export const AssetSchema = AssetBaseSchema.extend(AssetMetadataSchema.shape)
     .register(dsbunnyRegistry, {
     id: 'AssetSchema',
     description: 'The complete schema for an asset, including base information, metadata, poster, animated poster, and prevue',
+});
+const mediaTypePattern = /^[ \t]*([!#$%&'*+.^_`|~0-9A-Za-z-]+)\/[!#$%&'*+.^_`|~0-9A-Za-z-]+[ \t]*(?:;[ \t]*[!#$%&'*+.^_`|~0-9A-Za-z-]+[ \t]*=[ \t]*(?:[!#$%&'*+.^_`|~0-9A-Za-z-]+|"(?:[\t\x20-\x21\x23-\x5b\x5d-\x7e]|\\[\t\x20-\x7e])*")[ \t]*)*$/;
+const mediaTypeParameterPattern = /;[ \t]*([!#$%&'*+.^_`|~0-9A-Za-z-]+)[ \t]*=[ \t]*([!#$%&'*+.^_`|~0-9A-Za-z-]+|"(?:[\t\x20-\x21\x23-\x5b\x5d-\x7e]|\\[\t\x20-\x7e])*")[ \t]*/g;
+export const DerivedAssetContentTypeSchema = z.string().min(1).max(2048).refine(value => {
+    if (value.length > 2048)
+        return false;
+    const match = mediaTypePattern.exec(value);
+    if (!match)
+        return false;
+    const codecs = [...value.matchAll(mediaTypeParameterPattern)]
+        .filter(parameter => parameter[1].toLowerCase() === 'codecs');
+    return codecs.length === 0 || (codecs.length === 1 && codecs[0][2].replace(/^"|"$/g, '').trim().length > 0);
+}, 'Expected a media type with at most one non-empty codecs parameter');
+export const DerivedAssetSchema = z.object({
+    '@type': z.literal('DerivedAsset')
+        .describe('Type of the derived asset'),
+    derived_asset_id: z.uuid()
+        .describe('The UUID of the derived asset'),
+    asset_id: z.uuid()
+        .describe('The UUID of the source asset'),
+    source_version: z.number().min(1)
+        .describe('The version of the source asset used to generate the derived asset'),
+    origin_name: z.string()
+        .describe('The original filename of the derived asset'),
+    content_type: DerivedAssetContentTypeSchema
+        .describe('The media type of the derived asset, optionally including codecs'),
+    metadata: MetadataSchema
+        .describe('The metadata of the derived asset'),
+    metadata_metadata: MetadataMetadataSchema
+        .describe('The metadata of the derived asset metadata'),
+    filters: z.array(TranscoderThreeFilterSchema).max(16).nullable().optional()
+        .describe('The filters used to generate the derived asset'),
+    create_timestamp: z.iso.datetime()
+        .describe('The ISO datetime of when the derived asset was created'),
+    modify_timestamp: z.iso.datetime()
+        .describe('The ISO datetime of when the derived asset was last modified'),
+    is_deleted: z.boolean().default(false)
+        .describe('Whether the derived asset is deleted'),
+}).register(dsbunnyRegistry, {
+    id: 'DerivedAssetSchema',
+    description: 'A derived asset and the source version and canvas filters used to generate it',
 });
 //# sourceMappingURL=asset.schema.js.map
