@@ -176,6 +176,11 @@ export const DerivedAssetSchema = z.object({
         .describe('The metadata of the derived asset metadata'),
     filters: z.array(TranscoderThreeFilterSchema).max(16).nullable().optional()
         .describe('The filters used to generate the derived asset'),
+    resolution: z.object({
+        width: z.number().int().min(16).max(16384),
+        height: z.number().int().min(16).max(16384),
+    }).nullable().optional()
+        .describe('The requested output resolution, if specified'),
     create_timestamp: z.iso.datetime()
         .describe('The ISO datetime of when the derived asset was created'),
     modify_timestamp: z.iso.datetime()
@@ -184,6 +189,6 @@ export const DerivedAssetSchema = z.object({
         .describe('Whether the derived asset is deleted'),
 }).register(dsbunnyRegistry, {
     id: 'DerivedAssetSchema',
-    description: 'A derived asset and the source version and canvas filters used to generate it',
+    description: 'A derived asset and the source version, canvas filters and resolution used to generate it',
 });
 //# sourceMappingURL=asset.schema.js.map

@@ -4596,6 +4596,10 @@ export declare const ListDerivedAssetsResponseSchema: z.ZodObject<{
             dWidth: z.ZodNumber;
             dHeight: z.ZodNumber;
         }, z.core.$strip>>>>;
+        resolution: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            width: z.ZodNumber;
+            height: z.ZodNumber;
+        }, z.core.$strip>>>;
         create_timestamp: z.ZodISODateTime;
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
@@ -4616,6 +4620,10 @@ export declare const FindDerivedAssetBodySchema: z.ZodObject<{
         dWidth: z.ZodNumber;
         dHeight: z.ZodNumber;
     }, z.core.$strip>>>>;
+    resolution: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        width: z.ZodNumber;
+        height: z.ZodNumber;
+    }, z.core.$strip>>>;
 }, z.core.$strip>;
 export type FindDerivedAssetBody = z.infer<typeof FindDerivedAssetBodySchema>;
 export declare const FindDerivedAssetResponseSchema: z.ZodObject<{
@@ -25441,6 +25449,10 @@ export declare const CreateDerivedAssetFromUploadBodySchema: z.ZodObject<{
         dWidth: z.ZodNumber;
         dHeight: z.ZodNumber;
     }, z.core.$strip>>>>;
+    resolution: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        width: z.ZodNumber;
+        height: z.ZodNumber;
+    }, z.core.$strip>>>;
 }, z.core.$strip>;
 export type CreateDerivedAssetFromUploadBody = z.infer<typeof CreateDerivedAssetFromUploadBodySchema>;
 export declare const CreateDerivedAssetFromUploadResponseSchema: z.ZodObject<{
@@ -26841,6 +26853,10 @@ export declare const CreateDerivedAssetFromUploadResponseSchema: z.ZodObject<{
             dWidth: z.ZodNumber;
             dHeight: z.ZodNumber;
         }, z.core.$strip>>>>;
+        resolution: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            width: z.ZodNumber;
+            height: z.ZodNumber;
+        }, z.core.$strip>>>;
         create_timestamp: z.ZodISODateTime;
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
@@ -26871,6 +26887,10 @@ export declare const DamAssetRequestSchema: z.ZodUnion<readonly [z.ZodOptional<z
         dWidth: z.ZodNumber;
         dHeight: z.ZodNumber;
     }, z.core.$strip>>>>;
+    resolution: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        width: z.ZodNumber;
+        height: z.ZodNumber;
+    }, z.core.$strip>>>;
 }, z.core.$strip>, z.ZodOptional<z.ZodObject<{
     '@type': z.ZodLiteral<"DeleteAssetRequest">;
 }, z.core.$strip>>, z.ZodOptional<z.ZodObject<{
@@ -26985,6 +27005,10 @@ export declare const DamUploadRequestSchema: z.ZodUnion<readonly [z.ZodOptional<
         dWidth: z.ZodNumber;
         dHeight: z.ZodNumber;
     }, z.core.$strip>>>>;
+    resolution: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        width: z.ZodNumber;
+        height: z.ZodNumber;
+    }, z.core.$strip>>>;
 }, z.core.$strip>]>;
 export type DamUploadRequest = z.infer<typeof DamUploadRequestSchema>;
 export declare const DamRequestSchema: z.ZodUnion<readonly [z.ZodUnion<readonly [z.ZodOptional<z.ZodObject<{
@@ -27011,6 +27035,10 @@ export declare const DamRequestSchema: z.ZodUnion<readonly [z.ZodUnion<readonly 
         dWidth: z.ZodNumber;
         dHeight: z.ZodNumber;
     }, z.core.$strip>>>>;
+    resolution: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        width: z.ZodNumber;
+        height: z.ZodNumber;
+    }, z.core.$strip>>>;
 }, z.core.$strip>, z.ZodOptional<z.ZodObject<{
     '@type': z.ZodLiteral<"DeleteAssetRequest">;
 }, z.core.$strip>>, z.ZodOptional<z.ZodObject<{
@@ -27123,6 +27151,10 @@ export declare const DamRequestSchema: z.ZodUnion<readonly [z.ZodUnion<readonly 
         dWidth: z.ZodNumber;
         dHeight: z.ZodNumber;
     }, z.core.$strip>>>>;
+    resolution: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        width: z.ZodNumber;
+        height: z.ZodNumber;
+    }, z.core.$strip>>>;
 }, z.core.$strip>]>]>;
 export type DamRequest = z.infer<typeof DamRequestSchema>;
 declare const DamStandardAssetResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
@@ -52124,6 +52156,10 @@ export declare const DamUploadResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
             dWidth: z.ZodNumber;
             dHeight: z.ZodNumber;
         }, z.core.$strip>>>>;
+        resolution: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            width: z.ZodNumber;
+            height: z.ZodNumber;
+        }, z.core.$strip>>>;
         create_timestamp: z.ZodISODateTime;
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;

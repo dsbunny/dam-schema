@@ -40,9 +40,10 @@ export const FindDerivedAssetBodySchema = z.object({
     '@type': z.literal('FindDerivedAssetRequest'),
     content_type: DerivedAssetSchema.shape.content_type,
     filters: DerivedAssetSchema.shape.filters,
+    resolution: DerivedAssetSchema.shape.resolution,
 }).register(dsbunnyRegistry, {
     id: 'FindDerivedAssetRequestSchema',
-    description: 'Find a derived asset by content type and filters',
+    description: 'Find a derived asset by content type, filters and resolution',
 });
 export const FindDerivedAssetResponseSchema = z.object({
     '@type': z.literal('FindDerivedAssetResponse'),
@@ -501,6 +502,7 @@ export const CreateDerivedAssetFromUploadBodySchema = z.object({
     source_version: DerivedAssetSchema.shape.source_version,
     content_type: DerivedAssetSchema.shape.content_type,
     filters: DerivedAssetSchema.shape.filters,
+    resolution: DerivedAssetSchema.shape.resolution,
 }).register(dsbunnyRegistry, {
     id: 'CreateDerivedAssetFromUploadRequestSchema',
     description: 'Create a derived asset from an upload',

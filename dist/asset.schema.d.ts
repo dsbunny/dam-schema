@@ -7780,6 +7780,10 @@ export declare const DerivedAssetSchema: z.ZodObject<{
         dWidth: z.ZodNumber;
         dHeight: z.ZodNumber;
     }, z.core.$strip>>>>;
+    resolution: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        width: z.ZodNumber;
+        height: z.ZodNumber;
+    }, z.core.$strip>>>;
     create_timestamp: z.ZodISODateTime;
     modify_timestamp: z.ZodISODateTime;
     is_deleted: z.ZodDefault<z.ZodBoolean>;
