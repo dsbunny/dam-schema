@@ -3175,7 +3175,6 @@ export declare const AssetBaseSchema: z.ZodObject<{
             }, z.core.$strip>;
         }, z.core.$strip>>;
     }, z.core.$strip>]>>;
-    tags: z.ZodArray<z.ZodString>;
 }, z.core.$strip>;
 export type AssetBase = z.infer<typeof AssetBaseSchema>;
 export declare const AssetMetadataSchema: z.ZodObject<{
@@ -3184,6 +3183,7 @@ export declare const AssetMetadataSchema: z.ZodObject<{
     create_timestamp: z.ZodISODateTime;
     modify_timestamp: z.ZodISODateTime;
     is_deleted: z.ZodDefault<z.ZodBoolean>;
+    tags: z.ZodArray<z.ZodString>;
 }, z.core.$strip>;
 export declare const AssetPosterSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"AssetPoster">;
@@ -6372,11 +6372,11 @@ export declare const AssetSchema: z.ZodObject<{
             }, z.core.$strip>;
         }, z.core.$strip>>;
     }, z.core.$strip>]>>;
-    tags: z.ZodArray<z.ZodString>;
     asset_id: z.ZodUUID;
     create_timestamp: z.ZodISODateTime;
     modify_timestamp: z.ZodISODateTime;
     is_deleted: z.ZodDefault<z.ZodBoolean>;
+    tags: z.ZodArray<z.ZodString>;
     poster_url: z.ZodOptional<z.ZodURL>;
     animated_poster_url: z.ZodOptional<z.ZodURL>;
     prevue_url: z.ZodOptional<z.ZodURL>;

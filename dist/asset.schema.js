@@ -82,8 +82,6 @@ export const AssetBaseSchema = z.object({
         .describe('The system tags of the asset'),
     versions: z.array(VersionMetadataSchema)
         .describe('The versions of the asset'),
-    tags: z.array(z.string().max(64))
-        .describe('The tags of the asset'),
 }).register(dsbunnyRegistry, {
     id: 'AssetBaseSchema',
     description: 'The base schema for an asset, including task states, statuses, tags, and versions',
@@ -99,6 +97,8 @@ export const AssetMetadataSchema = z.object({
         .describe('The ISO datetime of when the asset was last modified'),
     is_deleted: z.boolean().default(false)
         .describe('Whether the asset is deleted'),
+    tags: z.array(z.string().max(64))
+        .describe('The tags of the asset, aggregated from system, user, metadata, and poster analysis tags'),
 }).register(dsbunnyRegistry, {
     id: 'AssetMetadataSchema',
     description: 'The metadata schema for an asset, including asset ID, timestamps, and deletion status',
