@@ -1,5 +1,12 @@
 // vim: tabstop=8 softtabstop=0 noexpandtab shiftwidth=8 nosmarttab
+//
 // `@type` field is optional for requests with no other required fields.
+//
+// Query and path parameters together with schema fields all follow snake_case
+// convention for consistency with the API design.
+//
+// Schema and type names follow PascalCase convention for consistency with the
+// API design.
 import * as z from "zod";
 import { dsbunnyRegistry } from '@dsbunny/zod-registry';
 import { ErrorResponseSchema } from "@dsbunny/error-schema";
@@ -127,8 +134,6 @@ export const RecoverAssetBodySchema = z.object({
     id: 'RecoverAssetRequestSchema',
     description: 'Recover asset request schema',
 });
-/** @deprecated Use RecoverAssetBodySchema. */
-export const RecoverAssetRequestSchema = RecoverAssetBodySchema;
 export const RecoverAssetResponseSchema = z.object({
     '@type': z.literal('RecoverAssetResponse'),
     asset: AssetSchema,
@@ -157,8 +162,6 @@ export const PatchAssetBodySchema = z.object({
     id: 'PatchAssetRequestSchema',
     description: 'Patch asset request schema',
 });
-/** @deprecated Use PatchAssetBodySchema. */
-export const PatchAssetRequestSchema = PatchAssetBodySchema;
 export const PatchAssetResponseSchema = z.object({
     '@type': z.literal('PatchAssetResponse'),
     asset: AssetSchema,
@@ -228,8 +231,6 @@ export const RecreateAssetMetadataBodySchema = z.object({
     id: 'RecreateAssetMetadataRequestSchema',
     description: 'Recreate asset metadata request schema',
 });
-/** @deprecated Use RecreateAssetMetadataBodySchema. */
-export const RecreateAssetMetadataRequestSchema = RecreateAssetMetadataBodySchema;
 export const RecreateAssetMetadataResponseSchema = z.object({
     '@type': z.literal('RecreateAssetMetadataResponse'),
 }).register(dsbunnyRegistry, {
@@ -242,8 +243,6 @@ export const RecreateAssetAnimatedPosterBodySchema = z.object({
     id: 'RecreateAssetAnimatedPosterRequestSchema',
     description: 'Recreate asset animated poster request schema',
 });
-/** @deprecated Use RecreateAssetAnimatedPosterBodySchema. */
-export const RecreateAssetAnimatedPosterRequestSchema = RecreateAssetAnimatedPosterBodySchema;
 export const RecreateAssetAnimatedPosterResponseSchema = z.object({
     '@type': z.literal('RecreateAssetAnimatedPosterResponse'),
 }).register(dsbunnyRegistry, {
@@ -256,8 +255,6 @@ export const RecreateAssetPosterSeriesBodySchema = z.object({
     id: 'RecreateAssetPosterSeriesRequestSchema',
     description: 'Recreate asset poster series request schema',
 });
-/** @deprecated Use RecreateAssetPosterSeriesBodySchema. */
-export const RecreateAssetPosterSeriesRequestSchema = RecreateAssetPosterSeriesBodySchema;
 export const RecreateAssetPosterSeriesResponseSchema = z.object({
     '@type': z.literal('RecreateAssetPosterSeriesResponse'),
 }).register(dsbunnyRegistry, {
@@ -270,8 +267,6 @@ export const RecreateAssetTileSeriesBodySchema = z.object({
     id: 'RecreateAssetTileSeriesRequestSchema',
     description: 'Recreate asset tile series request schema',
 });
-/** @deprecated Use RecreateAssetTileSeriesBodySchema. */
-export const RecreateAssetTileSeriesRequestSchema = RecreateAssetTileSeriesBodySchema;
 export const RecreateAssetTileSeriesResponseSchema = z.object({
     '@type': z.literal('RecreateAssetTileSeriesResponse'),
 }).register(dsbunnyRegistry, {
@@ -284,8 +279,6 @@ export const RecreateAssetPrevueBodySchema = z.object({
     id: 'RecreateAssetPrevueRequestSchema',
     description: 'Recreate asset prevue request schema',
 });
-/** @deprecated Use RecreateAssetPrevueBodySchema. */
-export const RecreateAssetPrevueRequestSchema = RecreateAssetPrevueBodySchema;
 export const RecreateAssetPrevueResponseSchema = z.object({
     '@type': z.literal('RecreateAssetPrevueResponse'),
 }).register(dsbunnyRegistry, {
@@ -298,8 +291,6 @@ export const RecreateAssetPosterBodySchema = z.object({
     id: 'RecreateAssetPosterRequestSchema',
     description: 'Recreate asset poster request schema',
 });
-/** @deprecated Use RecreateAssetPosterBodySchema. */
-export const RecreateAssetPosterRequestSchema = RecreateAssetPosterBodySchema;
 export const RecreateAssetPosterResponseSchema = z.object({
     '@type': z.literal('RecreateAssetPosterResponse'),
 }).register(dsbunnyRegistry, {
@@ -334,13 +325,11 @@ export const CreateUploadBodySchema = z.object({
     id: 'CreateUploadRequestSchema',
     description: 'Create upload request schema',
 });
-/** @deprecated Use CreateUploadBodySchema. */
-export const CreateUploadRequestSchema = CreateUploadBodySchema;
 export const CreateUploadResponseSchema = z.object({
     '@type': z.literal('CreateUploadResponse'),
-    uploadId: z.string()
+    upload_id: z.string()
         .describe('Unique identifier of the upload.'),
-    assetName: z.string()
+    asset_name: z.string()
         .describe('Name of the asset to be uploaded.'),
 }).register(dsbunnyRegistry, {
     id: 'CreateUploadResponseSchema',
@@ -366,13 +355,11 @@ export const CreateUploadVersionBodySchema = z.object({
     id: 'CreateUploadVersionRequestSchema',
     description: 'Create upload version request schema',
 });
-/** @deprecated Use CreateUploadVersionBodySchema. */
-export const CreateUploadVersionRequestSchema = CreateUploadVersionBodySchema;
 export const CreateUploadVersionResponseSchema = z.object({
     '@type': z.literal('CreateUploadVersionResponse'),
-    uploadId: z.string()
+    upload_id: z.string()
         .describe('Unique identifier of the upload version.'),
-    assetName: z.string()
+    asset_name: z.string()
         .describe('Name of the asset to be uploaded.'),
 }).register(dsbunnyRegistry, {
     id: 'CreateUploadVersionResponseSchema',
@@ -380,14 +367,12 @@ export const CreateUploadVersionResponseSchema = z.object({
 });
 export const CreateUploadUrlBodySchema = z.object({
     '@type': z.literal('CreateUploadUrlRequest'),
-    partNumber: z.number()
+    part_number: z.number()
         .describe('Part number for the upload.'),
 }).register(dsbunnyRegistry, {
     id: 'CreateUploadUrlRequestSchema',
     description: 'Create upload URL request schema',
 });
-/** @deprecated Use CreateUploadUrlBodySchema. */
-export const CreateUploadUrlRequestSchema = CreateUploadUrlBodySchema;
 export const CreateUploadUrlResponseSchema = z.object({
     '@type': z.literal('CreateUploadUrlResponse'),
     presigned_url: PresignedUrlSchema
@@ -398,9 +383,9 @@ export const CreateUploadUrlResponseSchema = z.object({
 });
 export const UploadPartBodySchema = z.object({
     '@type': z.literal('UploadPartRequest'),
-    partNumber: z.number()
+    part_number: z.number()
         .describe('Part number for the upload.'),
-    ETag: z.string()
+    etag: z.string()
         .describe('ETag of the uploaded part, used for validation.'),
     size: z.number()
         .describe('Size of the uploaded part in bytes.'),
@@ -408,8 +393,6 @@ export const UploadPartBodySchema = z.object({
     id: 'UploadPartRequestSchema',
     description: 'Upload part request schema',
 });
-/** @deprecated Use UploadPartBodySchema. */
-export const UploadPartRequestSchema = UploadPartBodySchema;
 export const UploadPartResponseSchema = z.object({
     '@type': z.literal('UploadPartResponse'),
 }).register(dsbunnyRegistry, {
@@ -423,8 +406,6 @@ export const PatchUploadBodySchema = z.object({
     id: 'PatchUploadRequestSchema',
     description: 'Patch upload request schema',
 });
-/** @deprecated Use PatchUploadBodySchema. */
-export const PatchUploadRequestSchema = PatchUploadBodySchema;
 export const PatchUploadResponseSchema = z.object({
     '@type': z.literal('PatchUploadResponse'),
     upload: UploadSchema
@@ -439,8 +420,6 @@ export const UploadCompleteBodySchema = z.object({
     id: 'UploadCompleteRequestSchema',
     description: 'Upload complete request schema',
 });
-/** @deprecated Use UploadCompleteBodySchema. */
-export const UploadCompleteRequestSchema = UploadCompleteBodySchema;
 export const UploadCompleteResponseSchema = z.object({
     '@type': z.literal('UploadCompleteResponse'),
 }).register(dsbunnyRegistry, {
@@ -455,13 +434,13 @@ export const UploadPollRequestSchema = z.object({
 });
 export const UploadPollResponseSchema = z.object({
     '@type': z.literal('UploadPollResponse'),
-    itemsDone: z.array(z.string())
+    items_done: z.array(z.string())
         .describe('List of upload IDs that have been successfully completed.'),
-    itemsFailed: z.array(z.string())
+    items_failed: z.array(z.string())
         .describe('List of upload IDs that have failed.'),
-    itemsRejected: z.array(z.string())
+    items_rejected: z.array(z.string())
         .describe('List of upload IDs that have been rejected.'),
-    itemsProgress: z.array(z.string())
+    items_progress: z.array(z.string())
         .describe('List of upload IDs that are still in progress.'),
 }).register(dsbunnyRegistry, {
     id: 'UploadPollResponseSchema',
@@ -473,8 +452,6 @@ export const CreateAssetFromUploadBodySchema = z.object({
     id: 'CreateAssetFromUploadRequestSchema',
     description: 'Create asset from upload request schema',
 });
-/** @deprecated Use CreateAssetFromUploadBodySchema. */
-export const CreateAssetFromUploadRequestSchema = CreateAssetFromUploadBodySchema;
 export const CreateAssetFromUploadResponseSchema = z.object({
     '@type': z.literal('CreateAssetFromUploadResponse'),
     asset: AssetSchema,
@@ -488,8 +465,6 @@ export const CreateAssetFromUploadVersionBodySchema = z.object({
     id: 'CreateAssetFromUploadVersionRequestSchema',
     description: 'Create asset from upload version request schema',
 });
-/** @deprecated Use CreateAssetFromUploadVersionBodySchema. */
-export const CreateAssetFromUploadVersionRequestSchema = CreateAssetFromUploadVersionBodySchema;
 export const CreateAssetFromUploadVersionResponseSchema = z.object({
     '@type': z.literal('CreateAssetFromUploadVersionResponse'),
     asset: AssetSchema,
@@ -602,82 +577,125 @@ export const DamUploadResponseSchema = z.union([
     description: 'DAM upload response schema'
 });
 // #endregion
-export const UploadIdParamsSchema = z.object({ uploadId: z.string() }).register(dsbunnyRegistry, {
+export const UploadIdParamsSchema = z.object({
+    upload_id: z.string(),
+}).register(dsbunnyRegistry, {
     id: 'UploadIdParamsSchema',
     description: 'UploadIdParams schema',
 });
-export const AssetIdParamsSchema = z.object({ assetId: z.string() }).register(dsbunnyRegistry, {
+export const AssetIdParamsSchema = z.object({
+    asset_id: z.string(),
+}).register(dsbunnyRegistry, {
     id: 'AssetIdParamsSchema',
     description: 'AssetIdParams schema',
 });
 export const DerivedAssetParamsSchema = z.object({
-    assetId: z.string(),
-    derivedAssetId: z.uuid(),
+    asset_id: z.string(),
+    derived_asset_id: z.uuid(),
 }).register(dsbunnyRegistry, {
     id: 'DerivedAssetParamsSchema',
     description: 'Source and derived asset IDs',
 });
-export const AssetVersionParamsSchema = z.object({ assetId: z.string(), versionNumber: z.string() }).register(dsbunnyRegistry, {
+export const AssetVersionParamsSchema = z.object({
+    asset_id: z.string(),
+    version_number: z.string()
+}).register(dsbunnyRegistry, {
     id: 'AssetVersionParamsSchema',
     description: 'AssetVersionParams schema',
 });
-export const AssetUploadParamsSchema = z.object({ assetId: z.string(), uploadId: z.string() }).register(dsbunnyRegistry, {
+export const AssetUploadParamsSchema = z.object({
+    asset_id: z.string(),
+    upload_id: z.string()
+}).register(dsbunnyRegistry, {
     id: 'AssetUploadParamsSchema',
     description: 'AssetUploadParams schema',
 });
-export const GetAssetQuerySchema = z.object({ projection: z.array(z.string()).optional() }).register(dsbunnyRegistry, {
+// Query parameters must use snake_case for code legibility.
+export const GetAssetQuerySchema = z.object({
+    projection: z.array(z.string()).optional(),
+}).register(dsbunnyRegistry, {
     id: 'GetAssetQuerySchema',
     description: 'GetAssetQuery schema',
 });
-export const PollUploadQuerySchema = z.object({ uploadId: z.array(z.string()) }).register(dsbunnyRegistry, {
+export const PollUploadQuerySchema = z.object({
+    upload_id: z.array(z.string()),
+}).register(dsbunnyRegistry, {
     id: 'PollUploadQuerySchema',
     description: 'PollUploadQuery schema',
 });
-export const ListUploadsQuerySchema = z.object({ id: z.array(z.string()) }).register(dsbunnyRegistry, {
+export const ListUploadsQuerySchema = z.object({
+    upload_id: z.array(z.string()),
+}).register(dsbunnyRegistry, {
     id: 'ListUploadsQuerySchema',
     description: 'ListUploadsQuery schema',
 });
 export const ListAssetsQuerySchema = z.object({
-    asset_type: z.string().optional(), sort_by: z.string().optional(), sort_dir: z.string().optional(),
-    projection: z.array(z.string()).optional(), max_results: z.string().optional(), next_token: z.string().optional(),
-    q: z.string().optional(), tags: z.array(z.string()).optional(), id: z.array(z.string()).optional(),
+    asset_type: z.string().optional(),
+    sort_by: z.string().optional(),
+    sort_dir: z.string().optional(),
+    projection: z.array(z.string()).optional(),
+    max_results: z.string().optional(),
+    next_token: z.string().optional(),
+    q: z.string().optional(),
+    tags: z.array(z.string()).optional(),
+    asset_id: z.array(z.string()).optional(),
 }).register(dsbunnyRegistry, {
     id: 'ListAssetsQuerySchema',
     description: 'ListAssetsQuery schema',
 });
 export const ListDeletedAssetsQuerySchema = z.object({
-    asset_type: z.string().optional(), sort_by: z.string().optional(), sort_dir: z.string().optional(),
-    projection: z.array(z.string()).optional(), max_results: z.string().optional(), next_token: z.string().optional(),
-    q: z.string().optional(), tags: z.array(z.string()).optional(), id: z.array(z.string()).optional(),
+    asset_type: z.string().optional(),
+    sort_by: z.string().optional(),
+    sort_dir: z.string().optional(),
+    projection: z.array(z.string()).optional(),
+    max_results: z.string().optional(),
+    next_token: z.string().optional(),
+    q: z.string().optional(),
+    tags: z.array(z.string()).optional(),
+    asset_id: z.array(z.string()).optional(),
 }).register(dsbunnyRegistry, {
     id: 'ListDeletedAssetsQuerySchema',
     description: 'ListDeletedAssetsQuery schema',
 });
-export const GetAssetSuggestionsQuerySchema = z.object({ q: z.string() }).register(dsbunnyRegistry, {
+export const GetAssetSuggestionsQuerySchema = z.object({
+    q: z.string(),
+}).register(dsbunnyRegistry, {
     id: 'GetAssetSuggestionsQuerySchema',
     description: 'GetAssetSuggestionsQuery schema',
 });
-export const GetAssetAvailabilityQuerySchema = z.object({ name: z.string() }).register(dsbunnyRegistry, {
+export const GetAssetAvailabilityQuerySchema = z.object({
+    name: z.string(),
+}).register(dsbunnyRegistry, {
     id: 'GetAssetAvailabilityQuerySchema',
     description: 'GetAssetAvailabilityQuery schema',
 });
-export const GetAssetDownloadLocationQuerySchema = z.object({ version: z.string().optional() }).register(dsbunnyRegistry, {
+export const GetAssetDownloadLocationQuerySchema = z.object({
+    version: z.string().optional(),
+}).register(dsbunnyRegistry, {
     id: 'GetAssetDownloadLocationQuerySchema',
     description: 'GetAssetDownloadLocationQuery schema',
 });
-export const ListAssetPostersQuerySchema = z.object({ quality: z.string() }).register(dsbunnyRegistry, {
+export const ListAssetPostersQuerySchema = z.object({
+    quality: z.string(),
+}).register(dsbunnyRegistry, {
     id: 'ListAssetPostersQuerySchema',
     description: 'ListAssetPostersQuery schema',
 });
-export const GetAssetThumbnailQuerySchema = z.object({ version: z.string().optional() }).register(dsbunnyRegistry, {
+export const GetAssetThumbnailQuerySchema = z.object({
+    version: z.string().optional(),
+}).register(dsbunnyRegistry, {
     id: 'GetAssetThumbnailQuerySchema',
     description: 'GetAssetThumbnailQuery schema',
 });
-export const CreateAssetFromUploadQuerySchema = z.object({ projection: z.string() }).register(dsbunnyRegistry, {
+export const CreateAssetFromUploadQuerySchema = z.object({
+    projection: z.string(),
+}).register(dsbunnyRegistry, {
     id: 'CreateAssetFromUploadQuerySchema',
     description: 'CreateAssetFromUploadQuery schema',
 });
-export const CreateAssetFromUploadVersionQuerySchema = z.object({ projection: z.string() }).register(dsbunnyRegistry, {
+export const CreateAssetFromUploadVersionQuerySchema = z.object({
+    projection: z.string(),
+}).register(dsbunnyRegistry, {
     id: 'CreateAssetFromUploadVersionQuerySchema',
     description: 'CreateAssetFromUploadVersionQuery schema',
 });

@@ -1,4 +1,13 @@
 # Changelog
+## v19.0.19
+- Convert query and path parameters to follow snake_case.
+- Remove deprecated schemas.
+- Migrate to `asset_id`/`upload_id` from unqualified `id` to reduce _id_ hell.
+- Relocate `tags` as generated from `user_tags` and `system_tags`.
+- Add `@dsbunny/transcoder-three-schema` dependency for derived asset support.
+- New schemas for derived asset endpoints.
+- Add `/api/v1/ping` endpoint for connection testing.
+
 ## v18.0.18
 - Add `@type` fields to all schemas to enable discovery.
 - Rename `*RequestSchema` to `*BodySchema` to add `*QuerySchema` and `*ParamsSchema`.

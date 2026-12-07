@@ -11049,12 +11049,6 @@ export declare const RecoverAssetBodySchema: z.ZodOptional<z.ZodObject<{
     '@type': z.ZodLiteral<"RecoverAssetRequest">;
 }, z.core.$strip>>;
 export type RecoverAssetBody = z.infer<typeof RecoverAssetBodySchema>;
-/** @deprecated Use RecoverAssetBodySchema. */
-export declare const RecoverAssetRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"RecoverAssetRequest">;
-}, z.core.$strip>>;
-/** @deprecated Use RecoverAssetBody. */
-export type RecoverAssetRequest = RecoverAssetBody;
 export declare const RecoverAssetResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"RecoverAssetResponse">;
     asset: z.ZodObject<{
@@ -14286,37 +14280,6 @@ export declare const PatchAssetBodySchema: z.ZodObject<{
     }, z.core.$strip>], "op">>;
 }, z.core.$strip>;
 export type PatchAssetBody = z.infer<typeof PatchAssetBodySchema>;
-/** @deprecated Use PatchAssetBodySchema. */
-export declare const PatchAssetRequestSchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"PatchAssetRequest">;
-    patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
-        path: z.ZodString;
-        op: z.ZodLiteral<"add">;
-        value: z.ZodAny;
-    }, z.core.$strip>, z.ZodObject<{
-        path: z.ZodString;
-        op: z.ZodLiteral<"remove">;
-    }, z.core.$strip>, z.ZodObject<{
-        path: z.ZodString;
-        op: z.ZodLiteral<"replace">;
-        value: z.ZodAny;
-    }, z.core.$strip>, z.ZodObject<{
-        path: z.ZodString;
-        op: z.ZodLiteral<"move">;
-        from: z.ZodString;
-    }, z.core.$strip>, z.ZodObject<{
-        path: z.ZodString;
-        op: z.ZodLiteral<"copy">;
-        from: z.ZodString;
-    }, z.core.$strip>, z.ZodObject<{
-        path: z.ZodString;
-        op: z.ZodLiteral<"test">;
-        value: z.ZodAny;
-        not: z.ZodOptional<z.ZodBoolean>;
-    }, z.core.$strip>], "op">>;
-}, z.core.$strip>;
-/** @deprecated Use PatchAssetBody. */
-export type PatchAssetRequest = PatchAssetBody;
 export declare const PatchAssetResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PatchAssetResponse">;
     asset: z.ZodObject<{
@@ -17559,12 +17522,6 @@ export declare const RecreateAssetMetadataBodySchema: z.ZodOptional<z.ZodObject<
     '@type': z.ZodLiteral<"RecreateAssetMetadataRequest">;
 }, z.core.$strip>>;
 export type RecreateAssetMetadataBody = z.infer<typeof RecreateAssetMetadataBodySchema>;
-/** @deprecated Use RecreateAssetMetadataBodySchema. */
-export declare const RecreateAssetMetadataRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"RecreateAssetMetadataRequest">;
-}, z.core.$strip>>;
-/** @deprecated Use RecreateAssetMetadataBody. */
-export type RecreateAssetMetadataRequest = RecreateAssetMetadataBody;
 export declare const RecreateAssetMetadataResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"RecreateAssetMetadataResponse">;
 }, z.core.$strip>;
@@ -17573,12 +17530,6 @@ export declare const RecreateAssetAnimatedPosterBodySchema: z.ZodOptional<z.ZodO
     '@type': z.ZodLiteral<"RecreateAssetAnimatedPosterRequest">;
 }, z.core.$strip>>;
 export type RecreateAssetAnimatedPosterBody = z.infer<typeof RecreateAssetAnimatedPosterBodySchema>;
-/** @deprecated Use RecreateAssetAnimatedPosterBodySchema. */
-export declare const RecreateAssetAnimatedPosterRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"RecreateAssetAnimatedPosterRequest">;
-}, z.core.$strip>>;
-/** @deprecated Use RecreateAssetAnimatedPosterBody. */
-export type RecreateAssetAnimatedPosterRequest = RecreateAssetAnimatedPosterBody;
 export declare const RecreateAssetAnimatedPosterResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"RecreateAssetAnimatedPosterResponse">;
 }, z.core.$strip>;
@@ -17587,12 +17538,6 @@ export declare const RecreateAssetPosterSeriesBodySchema: z.ZodOptional<z.ZodObj
     '@type': z.ZodLiteral<"RecreateAssetPosterSeriesRequest">;
 }, z.core.$strip>>;
 export type RecreateAssetPosterSeriesBody = z.infer<typeof RecreateAssetPosterSeriesBodySchema>;
-/** @deprecated Use RecreateAssetPosterSeriesBodySchema. */
-export declare const RecreateAssetPosterSeriesRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"RecreateAssetPosterSeriesRequest">;
-}, z.core.$strip>>;
-/** @deprecated Use RecreateAssetPosterSeriesBody. */
-export type RecreateAssetPosterSeriesRequest = RecreateAssetPosterSeriesBody;
 export declare const RecreateAssetPosterSeriesResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"RecreateAssetPosterSeriesResponse">;
 }, z.core.$strip>;
@@ -17601,12 +17546,6 @@ export declare const RecreateAssetTileSeriesBodySchema: z.ZodOptional<z.ZodObjec
     '@type': z.ZodLiteral<"RecreateAssetTileSeriesRequest">;
 }, z.core.$strip>>;
 export type RecreateAssetTileSeriesBody = z.infer<typeof RecreateAssetTileSeriesBodySchema>;
-/** @deprecated Use RecreateAssetTileSeriesBodySchema. */
-export declare const RecreateAssetTileSeriesRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"RecreateAssetTileSeriesRequest">;
-}, z.core.$strip>>;
-/** @deprecated Use RecreateAssetTileSeriesBody. */
-export type RecreateAssetTileSeriesRequest = RecreateAssetTileSeriesBody;
 export declare const RecreateAssetTileSeriesResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"RecreateAssetTileSeriesResponse">;
 }, z.core.$strip>;
@@ -17615,12 +17554,6 @@ export declare const RecreateAssetPrevueBodySchema: z.ZodOptional<z.ZodObject<{
     '@type': z.ZodLiteral<"RecreateAssetPrevueRequest">;
 }, z.core.$strip>>;
 export type RecreateAssetPrevueBody = z.infer<typeof RecreateAssetPrevueBodySchema>;
-/** @deprecated Use RecreateAssetPrevueBodySchema. */
-export declare const RecreateAssetPrevueRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"RecreateAssetPrevueRequest">;
-}, z.core.$strip>>;
-/** @deprecated Use RecreateAssetPrevueBody. */
-export type RecreateAssetPrevueRequest = RecreateAssetPrevueBody;
 export declare const RecreateAssetPrevueResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"RecreateAssetPrevueResponse">;
 }, z.core.$strip>;
@@ -17629,12 +17562,6 @@ export declare const RecreateAssetPosterBodySchema: z.ZodOptional<z.ZodObject<{
     '@type': z.ZodLiteral<"RecreateAssetPosterRequest">;
 }, z.core.$strip>>;
 export type RecreateAssetPosterBody = z.infer<typeof RecreateAssetPosterBodySchema>;
-/** @deprecated Use RecreateAssetPosterBodySchema. */
-export declare const RecreateAssetPosterRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"RecreateAssetPosterRequest">;
-}, z.core.$strip>>;
-/** @deprecated Use RecreateAssetPosterBody. */
-export type RecreateAssetPosterRequest = RecreateAssetPosterBody;
 export declare const RecreateAssetPosterResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"RecreateAssetPosterResponse">;
 }, z.core.$strip>;
@@ -18058,19 +17985,10 @@ export declare const CreateUploadBodySchema: z.ZodObject<{
     system_tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
 }, z.core.$strip>;
 export type CreateUploadBody = z.infer<typeof CreateUploadBodySchema>;
-/** @deprecated Use CreateUploadBodySchema. */
-export declare const CreateUploadRequestSchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"CreateUploadRequest">;
-    filename: z.ZodString;
-    user_tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    system_tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
-}, z.core.$strip>;
-/** @deprecated Use CreateUploadBody. */
-export type CreateUploadRequest = CreateUploadBody;
 export declare const CreateUploadResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CreateUploadResponse">;
-    uploadId: z.ZodString;
-    assetName: z.ZodString;
+    upload_id: z.ZodString;
+    asset_name: z.ZodString;
 }, z.core.$strip>;
 export type CreateUploadResponse = z.infer<typeof CreateUploadResponseSchema>;
 export declare const GetUploadRequestSchema: z.ZodOptional<z.ZodObject<{
@@ -18489,31 +18407,17 @@ export declare const CreateUploadVersionBodySchema: z.ZodObject<{
     filename: z.ZodString;
 }, z.core.$strip>;
 export type CreateUploadVersionBody = z.infer<typeof CreateUploadVersionBodySchema>;
-/** @deprecated Use CreateUploadVersionBodySchema. */
-export declare const CreateUploadVersionRequestSchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"CreateUploadVersionRequest">;
-    filename: z.ZodString;
-}, z.core.$strip>;
-/** @deprecated Use CreateUploadVersionBody. */
-export type CreateUploadVersionRequest = CreateUploadVersionBody;
 export declare const CreateUploadVersionResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CreateUploadVersionResponse">;
-    uploadId: z.ZodString;
-    assetName: z.ZodString;
+    upload_id: z.ZodString;
+    asset_name: z.ZodString;
 }, z.core.$strip>;
 export type CreateUploadVersionResponse = z.infer<typeof CreateUploadVersionResponseSchema>;
 export declare const CreateUploadUrlBodySchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CreateUploadUrlRequest">;
-    partNumber: z.ZodNumber;
+    part_number: z.ZodNumber;
 }, z.core.$strip>;
 export type CreateUploadUrlBody = z.infer<typeof CreateUploadUrlBodySchema>;
-/** @deprecated Use CreateUploadUrlBodySchema. */
-export declare const CreateUploadUrlRequestSchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"CreateUploadUrlRequest">;
-    partNumber: z.ZodNumber;
-}, z.core.$strip>;
-/** @deprecated Use CreateUploadUrlBody. */
-export type CreateUploadUrlRequest = CreateUploadUrlBody;
 export declare const CreateUploadUrlResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CreateUploadUrlResponse">;
     presigned_url: z.ZodObject<{
@@ -18525,20 +18429,11 @@ export declare const CreateUploadUrlResponseSchema: z.ZodObject<{
 export type CreateUploadUrlResponse = z.infer<typeof CreateUploadUrlResponseSchema>;
 export declare const UploadPartBodySchema: z.ZodObject<{
     '@type': z.ZodLiteral<"UploadPartRequest">;
-    partNumber: z.ZodNumber;
-    ETag: z.ZodString;
+    part_number: z.ZodNumber;
+    etag: z.ZodString;
     size: z.ZodNumber;
 }, z.core.$strip>;
 export type UploadPartBody = z.infer<typeof UploadPartBodySchema>;
-/** @deprecated Use UploadPartBodySchema. */
-export declare const UploadPartRequestSchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"UploadPartRequest">;
-    partNumber: z.ZodNumber;
-    ETag: z.ZodString;
-    size: z.ZodNumber;
-}, z.core.$strip>;
-/** @deprecated Use UploadPartBody. */
-export type UploadPartRequest = UploadPartBody;
 export declare const UploadPartResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"UploadPartResponse">;
 }, z.core.$strip>;
@@ -18572,37 +18467,6 @@ export declare const PatchUploadBodySchema: z.ZodObject<{
     }, z.core.$strip>], "op">>;
 }, z.core.$strip>;
 export type PatchUploadBody = z.infer<typeof PatchUploadBodySchema>;
-/** @deprecated Use PatchUploadBodySchema. */
-export declare const PatchUploadRequestSchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"PatchUploadRequest">;
-    patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
-        path: z.ZodString;
-        op: z.ZodLiteral<"add">;
-        value: z.ZodAny;
-    }, z.core.$strip>, z.ZodObject<{
-        path: z.ZodString;
-        op: z.ZodLiteral<"remove">;
-    }, z.core.$strip>, z.ZodObject<{
-        path: z.ZodString;
-        op: z.ZodLiteral<"replace">;
-        value: z.ZodAny;
-    }, z.core.$strip>, z.ZodObject<{
-        path: z.ZodString;
-        op: z.ZodLiteral<"move">;
-        from: z.ZodString;
-    }, z.core.$strip>, z.ZodObject<{
-        path: z.ZodString;
-        op: z.ZodLiteral<"copy">;
-        from: z.ZodString;
-    }, z.core.$strip>, z.ZodObject<{
-        path: z.ZodString;
-        op: z.ZodLiteral<"test">;
-        value: z.ZodAny;
-        not: z.ZodOptional<z.ZodBoolean>;
-    }, z.core.$strip>], "op">>;
-}, z.core.$strip>;
-/** @deprecated Use PatchUploadBody. */
-export type PatchUploadRequest = PatchUploadBody;
 export declare const PatchUploadResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PatchUploadResponse">;
     upload: z.ZodObject<{
@@ -19014,12 +18878,6 @@ export declare const UploadCompleteBodySchema: z.ZodOptional<z.ZodObject<{
     '@type': z.ZodLiteral<"UploadCompleteRequest">;
 }, z.core.$strip>>;
 export type UploadCompleteBody = z.infer<typeof UploadCompleteBodySchema>;
-/** @deprecated Use UploadCompleteBodySchema. */
-export declare const UploadCompleteRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"UploadCompleteRequest">;
-}, z.core.$strip>>;
-/** @deprecated Use UploadCompleteBody. */
-export type UploadCompleteRequest = UploadCompleteBody;
 export declare const UploadCompleteResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"UploadCompleteResponse">;
 }, z.core.$strip>;
@@ -19030,22 +18888,16 @@ export declare const UploadPollRequestSchema: z.ZodOptional<z.ZodObject<{
 export type UploadPollRequest = z.infer<typeof UploadPollRequestSchema>;
 export declare const UploadPollResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"UploadPollResponse">;
-    itemsDone: z.ZodArray<z.ZodString>;
-    itemsFailed: z.ZodArray<z.ZodString>;
-    itemsRejected: z.ZodArray<z.ZodString>;
-    itemsProgress: z.ZodArray<z.ZodString>;
+    items_done: z.ZodArray<z.ZodString>;
+    items_failed: z.ZodArray<z.ZodString>;
+    items_rejected: z.ZodArray<z.ZodString>;
+    items_progress: z.ZodArray<z.ZodString>;
 }, z.core.$strip>;
 export type UploadPollResponse = z.infer<typeof UploadPollResponseSchema>;
 export declare const CreateAssetFromUploadBodySchema: z.ZodOptional<z.ZodObject<{
     '@type': z.ZodLiteral<"CreateAssetFromUploadRequest">;
 }, z.core.$strip>>;
 export type CreateAssetFromUploadBody = z.infer<typeof CreateAssetFromUploadBodySchema>;
-/** @deprecated Use CreateAssetFromUploadBodySchema. */
-export declare const CreateAssetFromUploadRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"CreateAssetFromUploadRequest">;
-}, z.core.$strip>>;
-/** @deprecated Use CreateAssetFromUploadBody. */
-export type CreateAssetFromUploadRequest = CreateAssetFromUploadBody;
 export declare const CreateAssetFromUploadResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CreateAssetFromUploadResponse">;
     asset: z.ZodObject<{
@@ -22239,12 +22091,6 @@ export declare const CreateAssetFromUploadVersionBodySchema: z.ZodOptional<z.Zod
     '@type': z.ZodLiteral<"CreateAssetFromUploadVersionRequest">;
 }, z.core.$strip>>;
 export type CreateAssetFromUploadVersionBody = z.infer<typeof CreateAssetFromUploadVersionBodySchema>;
-/** @deprecated Use CreateAssetFromUploadVersionBodySchema. */
-export declare const CreateAssetFromUploadVersionRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"CreateAssetFromUploadVersionRequest">;
-}, z.core.$strip>>;
-/** @deprecated Use CreateAssetFromUploadVersionBody. */
-export type CreateAssetFromUploadVersionRequest = CreateAssetFromUploadVersionBody;
 export declare const CreateAssetFromUploadVersionResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CreateAssetFromUploadVersionResponse">;
     asset: z.ZodObject<{
@@ -26949,11 +26795,11 @@ export declare const DamUploadRequestSchema: z.ZodUnion<readonly [z.ZodOptional<
     filename: z.ZodString;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"CreateUploadUrlRequest">;
-    partNumber: z.ZodNumber;
+    part_number: z.ZodNumber;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"UploadPartRequest">;
-    partNumber: z.ZodNumber;
-    ETag: z.ZodString;
+    part_number: z.ZodNumber;
+    etag: z.ZodString;
     size: z.ZodNumber;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"PatchUploadRequest">;
@@ -27095,11 +26941,11 @@ export declare const DamRequestSchema: z.ZodUnion<readonly [z.ZodUnion<readonly 
     filename: z.ZodString;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"CreateUploadUrlRequest">;
-    partNumber: z.ZodNumber;
+    part_number: z.ZodNumber;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"UploadPartRequest">;
-    partNumber: z.ZodNumber;
-    ETag: z.ZodString;
+    part_number: z.ZodNumber;
+    etag: z.ZodString;
     size: z.ZodNumber;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"PatchUploadRequest">;
@@ -43551,8 +43397,8 @@ export declare const DamUploadResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     next_token: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"CreateUploadResponse">;
-    uploadId: z.ZodString;
-    assetName: z.ZodString;
+    upload_id: z.ZodString;
+    asset_name: z.ZodString;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"GetUploadResponse">;
     upload: z.ZodObject<{
@@ -43960,8 +43806,8 @@ export declare const DamUploadResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"CreateUploadVersionResponse">;
-    uploadId: z.ZodString;
-    assetName: z.ZodString;
+    upload_id: z.ZodString;
+    asset_name: z.ZodString;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"CreateUploadUrlResponse">;
     presigned_url: z.ZodObject<{
@@ -44380,10 +44226,10 @@ export declare const DamUploadResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"UploadCompleteResponse">;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"UploadPollResponse">;
-    itemsDone: z.ZodArray<z.ZodString>;
-    itemsFailed: z.ZodArray<z.ZodString>;
-    itemsRejected: z.ZodArray<z.ZodString>;
-    itemsProgress: z.ZodArray<z.ZodString>;
+    items_done: z.ZodArray<z.ZodString>;
+    items_failed: z.ZodArray<z.ZodString>;
+    items_rejected: z.ZodArray<z.ZodString>;
+    items_progress: z.ZodArray<z.ZodString>;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"CreateAssetFromUploadResponse">;
     asset: z.ZodObject<{
@@ -52174,26 +52020,26 @@ export declare const DamUploadResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
 export type DamUploadResponse = z.infer<typeof DamUploadResponseSchema>;
 export type DamResponse = DamAssetResponse | DamUploadResponse;
 export declare const UploadIdParamsSchema: z.ZodObject<{
-    uploadId: z.ZodString;
+    upload_id: z.ZodString;
 }, z.core.$strip>;
 export type UploadIdParams = z.infer<typeof UploadIdParamsSchema>;
 export declare const AssetIdParamsSchema: z.ZodObject<{
-    assetId: z.ZodString;
+    asset_id: z.ZodString;
 }, z.core.$strip>;
 export type AssetIdParams = z.infer<typeof AssetIdParamsSchema>;
 export declare const DerivedAssetParamsSchema: z.ZodObject<{
-    assetId: z.ZodString;
-    derivedAssetId: z.ZodUUID;
+    asset_id: z.ZodString;
+    derived_asset_id: z.ZodUUID;
 }, z.core.$strip>;
 export type DerivedAssetParams = z.infer<typeof DerivedAssetParamsSchema>;
 export declare const AssetVersionParamsSchema: z.ZodObject<{
-    assetId: z.ZodString;
-    versionNumber: z.ZodString;
+    asset_id: z.ZodString;
+    version_number: z.ZodString;
 }, z.core.$strip>;
 export type AssetVersionParams = z.infer<typeof AssetVersionParamsSchema>;
 export declare const AssetUploadParamsSchema: z.ZodObject<{
-    assetId: z.ZodString;
-    uploadId: z.ZodString;
+    asset_id: z.ZodString;
+    upload_id: z.ZodString;
 }, z.core.$strip>;
 export type AssetUploadParams = z.infer<typeof AssetUploadParamsSchema>;
 export declare const GetAssetQuerySchema: z.ZodObject<{
@@ -52201,11 +52047,11 @@ export declare const GetAssetQuerySchema: z.ZodObject<{
 }, z.core.$strip>;
 export type GetAssetQuery = z.infer<typeof GetAssetQuerySchema>;
 export declare const PollUploadQuerySchema: z.ZodObject<{
-    uploadId: z.ZodArray<z.ZodString>;
+    upload_id: z.ZodArray<z.ZodString>;
 }, z.core.$strip>;
 export type PollUploadQuery = z.infer<typeof PollUploadQuerySchema>;
 export declare const ListUploadsQuerySchema: z.ZodObject<{
-    id: z.ZodArray<z.ZodString>;
+    upload_id: z.ZodArray<z.ZodString>;
 }, z.core.$strip>;
 export type ListUploadsQuery = z.infer<typeof ListUploadsQuerySchema>;
 export declare const ListAssetsQuerySchema: z.ZodObject<{
@@ -52217,7 +52063,7 @@ export declare const ListAssetsQuerySchema: z.ZodObject<{
     next_token: z.ZodOptional<z.ZodString>;
     q: z.ZodOptional<z.ZodString>;
     tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    id: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    asset_id: z.ZodOptional<z.ZodArray<z.ZodString>>;
 }, z.core.$strip>;
 export type ListAssetsQuery = z.infer<typeof ListAssetsQuerySchema>;
 export declare const ListDeletedAssetsQuerySchema: z.ZodObject<{
@@ -52229,7 +52075,7 @@ export declare const ListDeletedAssetsQuerySchema: z.ZodObject<{
     next_token: z.ZodOptional<z.ZodString>;
     q: z.ZodOptional<z.ZodString>;
     tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    id: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    asset_id: z.ZodOptional<z.ZodArray<z.ZodString>>;
 }, z.core.$strip>;
 export type ListDeletedAssetsQuery = z.infer<typeof ListDeletedAssetsQuerySchema>;
 export declare const GetAssetSuggestionsQuerySchema: z.ZodObject<{
