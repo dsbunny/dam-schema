@@ -1,4 +1,7 @@
 # Changelog
+## v19.0.20
+- Update minimum S3 part size as last part has no minimum size.
+
 ## v19.0.19
 - Convert query and path parameters to follow snake_case.
 - Remove deprecated schemas.
