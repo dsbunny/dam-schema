@@ -26,7 +26,7 @@
 		"@dsbunny/metadata-schema": "github:dsbunny/metadata-schema#c263e63",
 		"@dsbunny/net-schema": "github:dsbunny/net-schema#89cb233",
 		"@dsbunny/patch-schema": "github:dsbunny/patch-schema#4719667",
-		"@dsbunny/transcoder-three-schema": "github:dsbunny/transcoder-three-schema#0cddaa1",
+		"@dsbunny/transcoder-three-schema": "github:dsbunny/transcoder-three-schema#256fc80",
 		"@dsbunny/robust-task-schema": "github:dsbunny/robust-task-schema#a198a5d",
 		"@dsbunny/webhook-schema": "github:dsbunny/webhook-schema#545a076",
 		"@dsbunny/zod-registry": "github:dsbunny/zod-registry#0873db4",

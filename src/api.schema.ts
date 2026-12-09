@@ -33,23 +33,30 @@ export const CreateExternalUploadCallbacksResponseSchema = z.object({
 	'@type': z.literal('CreateExternalUploadCallbacksResponse'),
 	create_multipart_upload_url: z.url().max(16384),
 	head_object_url: z.url().max(2048),
+}).register(dsbunnyRegistry, {
+	id: 'CreateExternalUploadCallbacksResponseSchema',
+	description: 'Create external upload callbacks response schema',
 });
+export type CreateExternalUploadCallbacksResponse = z.infer<typeof CreateExternalUploadCallbacksResponseSchema>;
+
 export const AdoptCompletedUploadBodySchema = z.object({
-	'@type': z.literal('AdoptCompletedUploadRequest'),
+	'@type': z.literal('AdoptCompletedUploadBody'),
 	file: FileStatAndChecksumsSchema,
+}).register(dsbunnyRegistry, {
+	id: 'AdoptCompletedUploadBodySchema',
+	description: 'Adopt completed upload body schema',
 });
+export type AdoptCompletedUploadBody = z.infer<typeof AdoptCompletedUploadBodySchema>;
+
 export const AdoptCompletedUploadResponseSchema = z.object({
 	'@type': z.literal('AdoptCompletedUploadResponse'),
+}).register(dsbunnyRegistry, {
+	id: 'AdoptCompletedUploadResponseSchema',
+	description: 'Adopt completed upload response schema',
 });
+export type AdoptCompletedUploadResponse = z.infer<typeof AdoptCompletedUploadResponseSchema>;
 
 // #region Assets
-export const ListAssetsRequestSchema = z.object({
-	'@type': z.literal('ListAssetsRequest'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'ListAssetsRequestSchema',
-	description: 'List assets request schema',
-});
-export type ListAssetsRequest = z.infer<typeof ListAssetsRequestSchema>;
 export const ListAssetsResponseSchema = z.object({
 	'@type': z.literal('ListAssetsResponse'),
 	assets: z.array(AssetSchema),
@@ -70,12 +77,12 @@ export const ListDerivedAssetsResponseSchema = z.object({
 export type ListDerivedAssetsResponse = z.infer<typeof ListDerivedAssetsResponseSchema>;
 
 export const FindDerivedAssetBodySchema = z.object({
-	'@type': z.literal('FindDerivedAssetRequest'),
+	'@type': z.literal('FindDerivedAssetBody'),
 	content_type: DerivedAssetSchema.shape.content_type,
 	filters: DerivedAssetSchema.shape.filters,
 	resolution: DerivedAssetSchema.shape.resolution,
 }).register(dsbunnyRegistry, {
-	id: 'FindDerivedAssetRequestSchema',
+	id: 'FindDerivedAssetBodySchema',
 	description: 'Find a derived asset by content type, filters and resolution',
 });
 export type FindDerivedAssetBody = z.infer<typeof FindDerivedAssetBodySchema>;
@@ -89,13 +96,6 @@ export const FindDerivedAssetResponseSchema = z.object({
 });
 export type FindDerivedAssetResponse = z.infer<typeof FindDerivedAssetResponseSchema>;
 
-export const ListDeletedAssetsRequestSchema = z.object({
-	'@type': z.literal('ListDeletedAssetsRequest'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'ListDeletedAssetsRequestSchema',
-	description: 'List deleted assets request schema',
-});
-export type ListDeletedAssetsRequest = z.infer<typeof ListDeletedAssetsRequestSchema>;
 export const ListDeletedAssetsResponseSchema = z.object({
 	'@type': z.literal('ListDeletedAssetsResponse'),
 	assets: z.array(AssetSchema),
@@ -106,13 +106,6 @@ export const ListDeletedAssetsResponseSchema = z.object({
 });
 export type ListDeletedAssetsResponse = z.infer<typeof ListDeletedAssetsResponseSchema>;
 
-export const GetAssetSuggestionsRequestSchema = z.object({
-	'@type': z.literal('GetAssetSuggestionsRequest'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'GetAssetSuggestionsRequestSchema',
-	description: 'Get asset suggestions request schema',
-});
-export type GetAssetSuggestionsRequest = z.infer<typeof GetAssetSuggestionsRequestSchema>;
 export const GetAssetSuggestionsResponseSchema = z.object({
 	'@type': z.literal('GetAssetSuggestionsResponse').optional(),
 	c: z.string()
@@ -125,13 +118,6 @@ export const GetAssetSuggestionsResponseSchema = z.object({
 });
 export type GetAssetSuggestionsResponse = z.infer<typeof GetAssetSuggestionsResponseSchema>;
 
-export const GetAssetAvailabilityRequestSchema = z.object({
-	'@type': z.literal('GetAssetAvailabilityRequest'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'GetAssetAvailabilityRequestSchema',
-	description: 'Get asset availability request schema',
-});
-export type GetAssetAvailabilityRequest = z.infer<typeof GetAssetAvailabilityRequestSchema>;
 export const GetAssetAvailabilityResponseSchema = z.object({
 	'@type': z.literal('GetAssetAvailabilityResponse'),
 	is_available: z.boolean()
@@ -142,13 +128,6 @@ export const GetAssetAvailabilityResponseSchema = z.object({
 });
 export type GetAssetAvailabilityResponse = z.infer<typeof GetAssetAvailabilityResponseSchema>;
 
-export const GetAssetRequestSchema = z.object({
-	'@type': z.literal('GetAssetRequest'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'GetAssetRequestSchema',
-	description: 'Get asset request schema',
-});
-export type GetAssetRequest = z.infer<typeof GetAssetRequestSchema>;
 export const GetAssetResponseSchema = z.object({
 	'@type': z.literal('GetAssetResponse').optional(),
 	asset: AssetSchema,
@@ -158,13 +137,6 @@ export const GetAssetResponseSchema = z.object({
 });
 export type GetAssetResponse = z.infer<typeof GetAssetResponseSchema>;
 
-export const DeleteAssetRequestSchema = z.object({
-	'@type': z.literal('DeleteAssetRequest'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'DeleteAssetRequestSchema',
-	description: 'Delete asset request schema',
-});
-export type DeleteAssetRequest = z.infer<typeof DeleteAssetRequestSchema>;
 export const DeleteAssetResponseSchema = z.object({
 	'@type': z.literal('DeleteAssetResponse'),
 }).register(dsbunnyRegistry, {
@@ -174,12 +146,13 @@ export const DeleteAssetResponseSchema = z.object({
 export type DeleteAssetResponse = z.infer<typeof DeleteAssetResponseSchema>;
 
 export const RecoverAssetBodySchema = z.object({
-	'@type': z.literal('RecoverAssetRequest'),
+	'@type': z.literal('RecoverAssetBody'),
 }).optional().register(dsbunnyRegistry, {
-	id: 'RecoverAssetRequestSchema',
-	description: 'Recover asset request schema',
+	id: 'RecoverAssetBodySchema',
+	description: 'Recover asset body schema',
 });
 export type RecoverAssetBody = z.infer<typeof RecoverAssetBodySchema>;
+
 export const RecoverAssetResponseSchema = z.object({
 	'@type': z.literal('RecoverAssetResponse'),
 	asset: AssetSchema,
@@ -189,13 +162,6 @@ export const RecoverAssetResponseSchema = z.object({
 });
 export type RecoverAssetResponse = z.infer<typeof RecoverAssetResponseSchema>;
 
-export const GetAssetDownloadLocationRequestSchema = z.object({
-	'@type': z.literal('GetAssetDownloadLocationRequest'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'GetAssetDownloadLocationRequestSchema',
-	description: 'Get download location request schema',
-});
-export type GetAssetDownloadLocationRequest = z.infer<typeof GetAssetDownloadLocationRequestSchema>;
 export const GetAssetDownloadLocationResponseSchema = z.object({
 	'@type': z.literal('GetAssetDownloadLocationResponse'),
 	presigned_url: PresignedUrlSchema
@@ -207,13 +173,14 @@ export const GetAssetDownloadLocationResponseSchema = z.object({
 export type GetAssetDownloadLocationResponse = z.infer<typeof GetAssetDownloadLocationResponseSchema>;
 
 export const PatchAssetBodySchema = z.object({
-	'@type': z.literal('PatchAssetRequest'),
+	'@type': z.literal('PatchAssetBody'),
 	patch_operations: z.array(JsonPatchOperationSchema).max(50),
 }).register(dsbunnyRegistry, {
-	id: 'PatchAssetRequestSchema',
-	description: 'Patch asset request schema',
+	id: 'PatchAssetBodySchema',
+	description: 'Patch asset body schema',
 });
 export type PatchAssetBody = z.infer<typeof PatchAssetBodySchema>;
+
 export const PatchAssetResponseSchema = z.object({
 	'@type': z.literal('PatchAssetResponse'),
 	asset: AssetSchema,
@@ -223,13 +190,6 @@ export const PatchAssetResponseSchema = z.object({
 });
 export type PatchAssetResponse = z.infer<typeof PatchAssetResponseSchema>;
 
-export const ListAssetPostersRequestSchema = z.object({
-	'@type': z.literal('ListAssetPostersRequest'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'ListAssetPostersRequestSchema',
-	description: 'List asset posters request schema',
-});
-export type ListAssetPostersRequest = z.infer<typeof ListAssetPostersRequestSchema>;
 export const ListAssetPostersResponseSchema = z.object({
 	'@type': z.literal('ListAssetPostersResponse'),
 	posters: z.array(PresignedIndexedUrlSchema)
@@ -240,30 +200,6 @@ export const ListAssetPostersResponseSchema = z.object({
 });
 export type ListAssetPostersResponse = z.infer<typeof ListAssetPostersResponseSchema>;
 
-export const UpdateAssetPosterRequestSchema = z.object({
-	'@type': z.literal('UpdateAssetPosterRequest'),
-	index: z.coerce.number().min(1).max(3)
-		.describe('Index of the asset poster to update'),
-}).register(dsbunnyRegistry, {
-	id: 'UpdateAssetPosterRequestSchema',
-	description: 'Update asset poster request schema',
-});
-export type UpdateAssetPosterRequest = z.infer<typeof UpdateAssetPosterRequestSchema>;
-export const UpdateAssetPosterResponseSchema = z.object({
-	'@type': z.literal('UpdateAssetPosterResponse'),
-}).register(dsbunnyRegistry, {
-	id: 'UpdateAssetPosterResponseSchema',
-	description: 'Update asset poster response schema',
-});
-export type UpdateAssetPosterResponse = z.infer<typeof UpdateAssetPosterResponseSchema>;
-
-export const GetAssetPosterRequestSchema = z.object({
-	'@type': z.literal('GetAssetPosterRequest'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'GetAssetPosterRequestSchema',
-	description: 'Get asset poster request schema',
-});
-export type GetAssetPosterRequest = z.infer<typeof GetAssetPosterRequestSchema>;
 export const GetAssetPosterResponseSchema = z.object({
 	'@type': z.literal('GetAssetPosterResponse'),
 	presigned_url: PresignedUrlSchema
@@ -274,14 +210,7 @@ export const GetAssetPosterResponseSchema = z.object({
 });
 export type GetAssetPosterResponse = z.infer<typeof GetAssetPosterResponseSchema>;
 
-export const GetAssetThumbnailRequestSchema = z.object({
-	'@type': z.literal('GetAssetThumbnailRequest'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'GetAssetThumbnailRequestSchema',
-	description: 'Get asset thumbnail request schema',
-});
-export type GetAssetThumbnailRequest = z.infer<typeof GetAssetThumbnailRequestSchema>;
-export const GetAssetThumbnailResponseSchema = z.object({
+	export const GetAssetThumbnailResponseSchema = z.object({
 	'@type': z.literal('GetAssetThumbnailResponse'),
 	presigned_url: PresignedUrlSchema
 		.describe('Presigned URL for the asset thumbnail'),
@@ -292,12 +221,13 @@ export const GetAssetThumbnailResponseSchema = z.object({
 export type GetAssetThumbnailResponse = z.infer<typeof GetAssetThumbnailResponseSchema>;
 
 export const RecreateAssetMetadataBodySchema = z.object({
-	'@type': z.literal('RecreateAssetMetadataRequest'),
+	'@type': z.literal('RecreateAssetMetadataBody'),
 }).optional().register(dsbunnyRegistry, {
-	id: 'RecreateAssetMetadataRequestSchema',
-	description: 'Recreate asset metadata request schema',
+	id: 'RecreateAssetMetadataBodySchema',
+	description: 'Recreate asset metadata body schema',
 });
 export type RecreateAssetMetadataBody = z.infer<typeof RecreateAssetMetadataBodySchema>;
+
 export const RecreateAssetMetadataResponseSchema = z.object({
 	'@type': z.literal('RecreateAssetMetadataResponse'),
 }).register(dsbunnyRegistry, {
@@ -307,12 +237,13 @@ export const RecreateAssetMetadataResponseSchema = z.object({
 export type RecreateAssetMetadataResponse = z.infer<typeof RecreateAssetMetadataResponseSchema>;
 
 export const RecreateAssetAnimatedPosterBodySchema = z.object({
-	'@type': z.literal('RecreateAssetAnimatedPosterRequest'),
+	'@type': z.literal('RecreateAssetAnimatedPosterBody'),
 }).optional().register(dsbunnyRegistry, {
-	id: 'RecreateAssetAnimatedPosterRequestSchema',
-	description: 'Recreate asset animated poster request schema',
+	id: 'RecreateAssetAnimatedPosterBodySchema',
+	description: 'Recreate asset animated poster body schema',
 });
 export type RecreateAssetAnimatedPosterBody = z.infer<typeof RecreateAssetAnimatedPosterBodySchema>;
+
 export const RecreateAssetAnimatedPosterResponseSchema = z.object({
 	'@type': z.literal('RecreateAssetAnimatedPosterResponse'),
 }).register(dsbunnyRegistry, {
@@ -322,12 +253,13 @@ export const RecreateAssetAnimatedPosterResponseSchema = z.object({
 export type RecreateAssetAnimatedPosterResponse = z.infer<typeof RecreateAssetAnimatedPosterResponseSchema>;
 
 export const RecreateAssetPosterSeriesBodySchema = z.object({
-	'@type': z.literal('RecreateAssetPosterSeriesRequest'),
+	'@type': z.literal('RecreateAssetPosterSeriesBody'),
 }).optional().register(dsbunnyRegistry, {
-	id: 'RecreateAssetPosterSeriesRequestSchema',
-	description: 'Recreate asset poster series request schema',
+	id: 'RecreateAssetPosterSeriesBodySchema',
+	description: 'Recreate asset poster series body schema',
 });
 export type RecreateAssetPosterSeriesBody = z.infer<typeof RecreateAssetPosterSeriesBodySchema>;
+
 export const RecreateAssetPosterSeriesResponseSchema = z.object({
 	'@type': z.literal('RecreateAssetPosterSeriesResponse'),
 }).register(dsbunnyRegistry, {
@@ -337,12 +269,13 @@ export const RecreateAssetPosterSeriesResponseSchema = z.object({
 export type RecreateAssetPosterSeriesResponse = z.infer<typeof RecreateAssetPosterSeriesResponseSchema>;
 
 export const RecreateAssetTileSeriesBodySchema = z.object({
-	'@type': z.literal('RecreateAssetTileSeriesRequest'),
+	'@type': z.literal('RecreateAssetTileSeriesBody'),
 }).optional().register(dsbunnyRegistry, {
-	id: 'RecreateAssetTileSeriesRequestSchema',
-	description: 'Recreate asset tile series request schema',
+	id: 'RecreateAssetTileSeriesBodySchema',
+	description: 'Recreate asset tile series body schema',
 });
 export type RecreateAssetTileSeriesBody = z.infer<typeof RecreateAssetTileSeriesBodySchema>;
+
 export const RecreateAssetTileSeriesResponseSchema = z.object({
 	'@type': z.literal('RecreateAssetTileSeriesResponse'),
 }).register(dsbunnyRegistry, {
@@ -352,12 +285,13 @@ export const RecreateAssetTileSeriesResponseSchema = z.object({
 export type RecreateAssetTileSeriesResponse = z.infer<typeof RecreateAssetTileSeriesResponseSchema>;
 
 export const RecreateAssetPrevueBodySchema = z.object({
-	'@type': z.literal('RecreateAssetPrevueRequest'),
+	'@type': z.literal('RecreateAssetPrevueBody'),
 }).optional().register(dsbunnyRegistry, {
-	id: 'RecreateAssetPrevueRequestSchema',
-	description: 'Recreate asset prevue request schema',
+	id: 'RecreateAssetPrevueBodySchema',
+	description: 'Recreate asset prevue body schema',
 });
 export type RecreateAssetPrevueBody = z.infer<typeof RecreateAssetPrevueBodySchema>;
+
 export const RecreateAssetPrevueResponseSchema = z.object({
 	'@type': z.literal('RecreateAssetPrevueResponse'),
 }).register(dsbunnyRegistry, {
@@ -367,12 +301,13 @@ export const RecreateAssetPrevueResponseSchema = z.object({
 export type RecreateAssetPrevueResponse = z.infer<typeof RecreateAssetPrevueResponseSchema>;
 
 export const RecreateAssetPosterBodySchema = z.object({
-	'@type': z.literal('RecreateAssetPosterRequest'),
+	'@type': z.literal('RecreateAssetPosterBody'),
 }).optional().register(dsbunnyRegistry, {
-	id: 'RecreateAssetPosterRequestSchema',
-	description: 'Recreate asset poster request schema',
+	id: 'RecreateAssetPosterBodySchema',
+	description: 'Recreate asset poster body schema',
 });
 export type RecreateAssetPosterBody = z.infer<typeof RecreateAssetPosterBodySchema>;
+
 export const RecreateAssetPosterResponseSchema = z.object({
 	'@type': z.literal('RecreateAssetPosterResponse'),
 }).register(dsbunnyRegistry, {
@@ -383,13 +318,6 @@ export type RecreateAssetPosterResponse = z.infer<typeof RecreateAssetPosterResp
 // #endregion
 
 // #region Uploads
-export const ListUploadsRequestSchema = z.object({
-	'@type': z.literal('ListUploadsRequest'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'ListUploadsRequestSchema',
-	description: 'List uploads request schema',
-});
-export type ListUploadsRequest = z.infer<typeof ListUploadsRequestSchema>;
 export const ListUploadsResponseSchema = z.object({
 	'@type': z.literal('ListUploadsResponse'),
 	uploads: z.array(UploadSchema),
@@ -401,7 +329,7 @@ export const ListUploadsResponseSchema = z.object({
 export type ListUploadsResponse = z.infer<typeof ListUploadsResponseSchema>;
 
 export const CreateUploadBodySchema = z.object({
-	'@type': z.literal('CreateUploadRequest'),
+	'@type': z.literal('CreateUploadBody'),
 	client_request_token: z.string().max(64).optional()
 		.describe('Client request token for short-term idempotency.'),
 	filename: z.string()
@@ -411,10 +339,11 @@ export const CreateUploadBodySchema = z.object({
 	system_tags: z.array(z.string().max(64)).optional()
 		.describe('List of system-defined tags associated with the upload.'),
 }).register(dsbunnyRegistry, {
-	id: 'CreateUploadRequestSchema',
-	description: 'Create upload request schema',
+	id: 'CreateUploadBodySchema',
+	description: 'Create upload body schema',
 	});
 export type CreateUploadBody = z.infer<typeof CreateUploadBodySchema>;
+
 export const CreateUploadResponseSchema = z.object({
 	'@type': z.literal('CreateUploadResponse'),
 	upload_id: z.string()
@@ -427,13 +356,6 @@ export const CreateUploadResponseSchema = z.object({
 });
 export type CreateUploadResponse = z.infer<typeof CreateUploadResponseSchema>;
 
-export const GetUploadRequestSchema = z.object({
-	'@type': z.literal('GetUploadRequest'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'GetUploadRequestSchema',
-	description: 'Get upload request schema',
-});
-export type GetUploadRequest = z.infer<typeof GetUploadRequestSchema>;
 export const GetUploadResponseSchema = z.object({
 	'@type': z.literal('GetUploadResponse'),
 	upload: UploadSchema,
@@ -444,15 +366,16 @@ export const GetUploadResponseSchema = z.object({
 export type GetUploadResponse = z.infer<typeof GetUploadResponseSchema>;
 
 export const CreateUploadVersionBodySchema = z.object({
-	'@type': z.literal('CreateUploadVersionRequest'),
+	'@type': z.literal('CreateUploadVersionBody'),
 	client_request_token: z.string().max(64).optional()
 		.describe('Client request token for short-term idempotency.'),
 	filename: z.string()
 }).register(dsbunnyRegistry, {
-	id: 'CreateUploadVersionRequestSchema',
-	description: 'Create upload version request schema',
+	id: 'CreateUploadVersionBodySchema',
+	description: 'Create upload version body schema',
 });
 export type CreateUploadVersionBody = z.infer<typeof CreateUploadVersionBodySchema>;
+
 export const CreateUploadVersionResponseSchema = z.object({
 	'@type': z.literal('CreateUploadVersionResponse'),
 	upload_id: z.string()
@@ -466,14 +389,15 @@ export const CreateUploadVersionResponseSchema = z.object({
 export type CreateUploadVersionResponse = z.infer<typeof CreateUploadVersionResponseSchema>;
 
 export const CreateUploadUrlBodySchema = z.object({
-	'@type': z.literal('CreateUploadUrlRequest'),
+	'@type': z.literal('CreateUploadUrlBody'),
 	part_number: z.number()
 		.describe('Part number for the upload.'),
 }).register(dsbunnyRegistry, {
-	id: 'CreateUploadUrlRequestSchema',
-	description: 'Create upload URL request schema',
+	id: 'CreateUploadUrlBodySchema',
+	description: 'Create upload URL body schema',
 });
 export type CreateUploadUrlBody = z.infer<typeof CreateUploadUrlBodySchema>;
+
 export const CreateUploadUrlResponseSchema = z.object({
 	'@type': z.literal('CreateUploadUrlResponse'),
 	presigned_url: PresignedUrlSchema
@@ -485,7 +409,7 @@ export const CreateUploadUrlResponseSchema = z.object({
 export type CreateUploadUrlResponse = z.infer<typeof CreateUploadUrlResponseSchema>;
 
 export const UploadPartBodySchema = z.object({
-	'@type': z.literal('UploadPartRequest'),
+	'@type': z.literal('UploadPartBody'),
 	part_number: z.number()
 		.describe('Part number for the upload.'),
 	etag: z.string()
@@ -493,10 +417,11 @@ export const UploadPartBodySchema = z.object({
 	size: z.number()
 		.describe('Size of the uploaded part in bytes.'),
 }).register(dsbunnyRegistry, {
-	id: 'UploadPartRequestSchema',
-	description: 'Upload part request schema',
+	id: 'UploadPartBodySchema',
+	description: 'Upload part body schema',
 });
 export type UploadPartBody = z.infer<typeof UploadPartBodySchema>;
+
 export const UploadPartResponseSchema = z.object({
 	'@type': z.literal('UploadPartResponse'),
 }).register(dsbunnyRegistry, {
@@ -506,13 +431,14 @@ export const UploadPartResponseSchema = z.object({
 export type UploadPartResponse = z.infer<typeof UploadPartResponseSchema>;
 
 export const PatchUploadBodySchema = z.object({
-	'@type': z.literal('PatchUploadRequest'),
+	'@type': z.literal('PatchUploadBody'),
 	patch_operations: z.array(JsonPatchOperationSchema).max(50),
 }).register(dsbunnyRegistry, {
-	id: 'PatchUploadRequestSchema',
-	description: 'Patch upload request schema',
+	id: 'PatchUploadBodySchema',
+	description: 'Patch upload body schema',
 });
 export type PatchUploadBody = z.infer<typeof PatchUploadBodySchema>;
+
 export const PatchUploadResponseSchema = z.object({
 	'@type': z.literal('PatchUploadResponse'),
 	upload: UploadSchema
@@ -524,12 +450,13 @@ export const PatchUploadResponseSchema = z.object({
 export type PatchUploadResponse = z.infer<typeof PatchUploadResponseSchema>;
 
 export const UploadCompleteBodySchema = z.object({
-	'@type': z.literal('UploadCompleteRequest'),
+	'@type': z.literal('UploadCompleteBody'),
 }).optional().register(dsbunnyRegistry, {
-	id: 'UploadCompleteRequestSchema',
-	description: 'Upload complete request schema',
+	id: 'UploadCompleteBodySchema',
+	description: 'Upload complete body schema',
 });
 export type UploadCompleteBody = z.infer<typeof UploadCompleteBodySchema>;
+
 export const UploadCompleteResponseSchema = z.object({
 	'@type': z.literal('UploadCompleteResponse'),
 }).register(dsbunnyRegistry, {
@@ -538,13 +465,6 @@ export const UploadCompleteResponseSchema = z.object({
 });
 export type UploadCompleteResponse = z.infer<typeof UploadCompleteResponseSchema>;
 
-export const UploadPollRequestSchema = z.object({
-	'@type': z.literal('UploadPollRequest'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'UploadPollRequestSchema',
-	description: 'Upload poll request schema',
-});
-export type UploadPollRequest = z.infer<typeof UploadPollRequestSchema>;
 export const UploadPollResponseSchema = z.object({
 	'@type': z.literal('UploadPollResponse'),
 	items_done: z.array(z.string())
@@ -562,12 +482,13 @@ export const UploadPollResponseSchema = z.object({
 export type UploadPollResponse = z.infer<typeof UploadPollResponseSchema>;
 
 export const CreateAssetFromUploadBodySchema = z.object({
-	'@type': z.literal('CreateAssetFromUploadRequest'),
+	'@type': z.literal('CreateAssetFromUploadBody'),
 }).optional().register(dsbunnyRegistry, {
-	id: 'CreateAssetFromUploadRequestSchema',
-	description: 'Create asset from upload request schema',
+	id: 'CreateAssetFromUploadBodySchema',
+	description: 'Create asset from upload body schema',
 });
 export type CreateAssetFromUploadBody = z.infer<typeof CreateAssetFromUploadBodySchema>;
+
 export const CreateAssetFromUploadResponseSchema = z.object({
 	'@type': z.literal('CreateAssetFromUploadResponse'),
 	asset: AssetSchema,
@@ -578,12 +499,13 @@ export const CreateAssetFromUploadResponseSchema = z.object({
 export type CreateAssetFromUploadResponse = z.infer<typeof CreateAssetFromUploadResponseSchema>;
 
 export const CreateAssetFromUploadVersionBodySchema = z.object({
-	'@type': z.literal('CreateAssetFromUploadVersionRequest'),
+	'@type': z.literal('CreateAssetFromUploadVersionBody'),
 }).optional().register(dsbunnyRegistry, {
-	id: 'CreateAssetFromUploadVersionRequestSchema',
-	description: 'Create asset from upload version request schema',
+	id: 'CreateAssetFromUploadVersionBodySchema',
+	description: 'Create asset from upload version body schema',
 });
 export type CreateAssetFromUploadVersionBody = z.infer<typeof CreateAssetFromUploadVersionBodySchema>;
+
 export const CreateAssetFromUploadVersionResponseSchema = z.object({
 	'@type': z.literal('CreateAssetFromUploadVersionResponse'),
 	asset: AssetSchema,
@@ -594,14 +516,14 @@ export const CreateAssetFromUploadVersionResponseSchema = z.object({
 export type CreateAssetFromUploadVersionResponse = z.infer<typeof CreateAssetFromUploadVersionResponseSchema>;
 
 export const CreateDerivedAssetFromUploadBodySchema = z.object({
-	'@type': z.literal('CreateDerivedAssetFromUploadRequest'),
+	'@type': z.literal('CreateDerivedAssetFromUploadBody'),
 	source_version: DerivedAssetSchema.shape.source_version,
 	content_type: DerivedAssetSchema.shape.content_type,
 	filters: DerivedAssetSchema.shape.filters,
 	resolution: DerivedAssetSchema.shape.resolution,
 }).register(dsbunnyRegistry, {
-	id: 'CreateDerivedAssetFromUploadRequestSchema',
-	description: 'Create a derived asset from an upload',
+	id: 'CreateDerivedAssetFromUploadBodySchema',
+	description: 'Create a derived asset from an upload body',
 });
 export type CreateDerivedAssetFromUploadBody = z.infer<typeof CreateDerivedAssetFromUploadBodySchema>;
 
@@ -616,54 +538,31 @@ export type CreateDerivedAssetFromUploadResponse = z.infer<typeof CreateDerivedA
 // #endregion
 
 // #region API
-export const DamAssetRequestSchema = z.union([
-	ListAssetsRequestSchema,
-	ListDeletedAssetsRequestSchema,
-	GetAssetSuggestionsRequestSchema,
-	GetAssetAvailabilityRequestSchema,
-	GetAssetRequestSchema,
+export const DamAssetBodySchema = z.union([
 	FindDerivedAssetBodySchema,
-	DeleteAssetRequestSchema,
-	RecoverAssetBodySchema,
-	GetAssetDownloadLocationRequestSchema,
 	PatchAssetBodySchema,
-	ListAssetPostersRequestSchema,
-	UpdateAssetPosterRequestSchema,
-	GetAssetPosterRequestSchema,
-	GetAssetThumbnailRequestSchema,
+	RecoverAssetBodySchema,
 ]).register(dsbunnyRegistry, {
-	id: 'DamAssetRequestSchema',
-	description: 'DAM asset request schema',
+	id: 'DamAssetBodySchema',
+	description: 'DAM asset body request schema',
 });
-export type DamAssetRequest = z.infer<typeof DamAssetRequestSchema>;
+export type DamAssetBody = z.infer<typeof DamAssetBodySchema>;
 
-export const DamUploadRequestSchema = z.union([
-	ListUploadsRequestSchema,
+export const DamUploadBodyRequestSchema = z.union([
 	CreateUploadBodySchema,
-	GetUploadRequestSchema,
 	CreateUploadVersionBodySchema,
 	CreateUploadUrlBodySchema,
 	UploadPartBodySchema,
 	PatchUploadBodySchema,
 	UploadCompleteBodySchema,
-	UploadPollRequestSchema,
 	CreateAssetFromUploadBodySchema,
 	CreateAssetFromUploadVersionBodySchema,
 	CreateDerivedAssetFromUploadBodySchema,
 ]).register(dsbunnyRegistry, {
-	id: 'DamUploadRequestSchema',
-	description: 'DAM upload request schema',
+	id: 'DamUploadBodyRequestSchema',
+	description: 'DAM upload body request schema',
 });
-export type DamUploadRequest = z.infer<typeof DamUploadRequestSchema>;
-
-export const DamRequestSchema = z.union([
-	DamAssetRequestSchema,
-	DamUploadRequestSchema,
-]).register(dsbunnyRegistry, {
-	id: 'DamRequestSchema',
-	description: 'DAM API request schema',
-});
-export type DamRequest = z.infer<typeof DamRequestSchema>;
+export type DamUploadBodyRequest = z.infer<typeof DamUploadBodyRequestSchema>;
 
 type DamStandardAssetResponse =
 	| z.infer<typeof ListAssetsResponseSchema>
@@ -676,7 +575,6 @@ type DamStandardAssetResponse =
 	| z.infer<typeof GetAssetDownloadLocationResponseSchema>
 	| z.infer<typeof PatchAssetResponseSchema>
 	| z.infer<typeof ListAssetPostersResponseSchema>
-	| z.infer<typeof UpdateAssetPosterResponseSchema>
 	| z.infer<typeof GetAssetPosterResponseSchema>
 	| z.infer<typeof GetAssetThumbnailResponseSchema>
 	| z.infer<typeof ErrorResponseSchema>;
@@ -691,7 +589,6 @@ const DamStandardAssetResponseSchema: z.ZodType<DamStandardAssetResponse> = z.un
 	GetAssetDownloadLocationResponseSchema,
 	PatchAssetResponseSchema,
 	ListAssetPostersResponseSchema,
-	UpdateAssetPosterResponseSchema,
 	GetAssetPosterResponseSchema,
 	GetAssetThumbnailResponseSchema,
 	ErrorResponseSchema,
