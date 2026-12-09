@@ -1,6 +1,8 @@
 # Changelog
 ## v19.0.20
 - Update minimum S3 part size as last part has no minimum size.
+- Add optional `client_request_token` to upload initialization requests.
+- Add schemas for callbacks from _Transcoder ONE_ for multipart upload support.
 
 ## v19.0.19
 - Convert query and path parameters to follow snake_case.

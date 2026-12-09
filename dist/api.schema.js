@@ -10,6 +10,7 @@
 import * as z from "zod";
 import { dsbunnyRegistry } from '@dsbunny/zod-registry';
 import { ErrorResponseSchema } from "@dsbunny/error-schema";
+import { FileStatAndChecksumsSchema } from '@dsbunny/metadata-schema';
 import { JsonPatchOperationSchema } from '@dsbunny/patch-schema';
 import { AssetSchema, DerivedAssetSchema } from './asset.schema.js';
 import { PresignedIndexedUrlSchema, PresignedUrlSchema, } from './presigned-url.schema.js';
@@ -20,6 +21,18 @@ export const DamPingResponseSchema = z.object({
 }).register(dsbunnyRegistry, {
     id: 'DamPingResponseSchema',
     description: 'DAM ping response schema',
+});
+export const CreateExternalUploadCallbacksResponseSchema = z.object({
+    '@type': z.literal('CreateExternalUploadCallbacksResponse'),
+    create_multipart_upload_url: z.url().max(16384),
+    head_object_url: z.url().max(2048),
+});
+export const AdoptCompletedUploadBodySchema = z.object({
+    '@type': z.literal('AdoptCompletedUploadRequest'),
+    file: FileStatAndChecksumsSchema,
+});
+export const AdoptCompletedUploadResponseSchema = z.object({
+    '@type': z.literal('AdoptCompletedUploadResponse'),
 });
 // #region Assets
 export const ListAssetsRequestSchema = z.object({
@@ -315,6 +328,8 @@ export const ListUploadsResponseSchema = z.object({
 });
 export const CreateUploadBodySchema = z.object({
     '@type': z.literal('CreateUploadRequest'),
+    client_request_token: z.string().max(64).optional()
+        .describe('Client request token for short-term idempotency.'),
     filename: z.string()
         .describe('Original name of the file to be uploaded.'),
     user_tags: z.array(z.string().max(64)).optional()
@@ -350,6 +365,8 @@ export const GetUploadResponseSchema = z.object({
 });
 export const CreateUploadVersionBodySchema = z.object({
     '@type': z.literal('CreateUploadVersionRequest'),
+    client_request_token: z.string().max(64).optional()
+        .describe('Client request token for short-term idempotency.'),
     filename: z.string()
 }).register(dsbunnyRegistry, {
     id: 'CreateUploadVersionRequestSchema',

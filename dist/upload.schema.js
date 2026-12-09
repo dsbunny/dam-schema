@@ -1,7 +1,7 @@
 // vim: tabstop=8 softtabstop=0 noexpandtab shiftwidth=8 nosmarttab
 import * as z from "zod";
 import { dsbunnyRegistry } from '@dsbunny/zod-registry';
-import { MetadataMetadataSchema } from '@dsbunny/metadata-schema';
+import { MetadataMetadataSchema, S3PartSchema } from '@dsbunny/metadata-schema';
 import { S3URISchema } from '@dsbunny/net-schema';
 import { RobustTask } from "@dsbunny/robust-task-schema";
 import { AWSSchema } from "./aws.schema.js";
@@ -20,19 +20,6 @@ export const CanSaveStatusSchema = z.object({
 }).register(dsbunnyRegistry, {
     id: 'CanSaveStatusSchema',
     description: 'The schema for the can save status of an upload, including upload ID, status flags, and modification timestamp',
-});
-export const S3PartSchema = z.object({
-    '@type': z.literal('S3Part')
-        .describe('Type of the S3 part'),
-    part_number: z.number().int().min(1).max(10000)
-        .describe('The part number of the part. This is a positive integer between 1 and 10,000.'),
-    etag: z.string().min(2).max(2048)
-        .describe('The entity tag returned when the part was uploaded.'),
-    size: z.number().int().min(1).max(5497558138880) // 5TB
-        .describe('The size of the part in bytes. The minimum size is 5 MiB (5,242,880 bytes) for every part except the final part, which has no minimum size limit.'),
-}).register(dsbunnyRegistry, {
-    id: 'S3PartSchema',
-    description: 'The schema for an S3 part, including part number, ETag, and size',
 });
 export const UploadMetadataSchema = z.record(z.string(), z.string().max(255)).register(dsbunnyRegistry, {
     id: 'UploadMetadataSchema',

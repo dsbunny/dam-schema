@@ -9,7 +9,7 @@
 //			      └─────────────┘
 import * as z from "zod";
 import { dsbunnyRegistry } from '@dsbunny/zod-registry';
-import { AllMetadataSchema } from '@dsbunny/metadata-schema';
+import { AllMetadataSchema, S3PartSchema } from '@dsbunny/metadata-schema';
 import { S3URISchema } from '@dsbunny/net-schema';
 import { RobustTask } from "@dsbunny/robust-task-schema";
 import { S3ClientConfigSchema } from './s3-client-config.schema.js';
@@ -43,8 +43,8 @@ export const RequestBaseSchema = z.object({
         .describe('The version ID of the file in S3.'),
     s3_etag: z.string().min(2).max(2048)
         .describe('The S3 ETag of the asset'),
-    s3_parts: z.array(z.number().max(5368709120)).min(1).max(10000) // 5GB per part
-        .describe('The S3 part lengths of the asset'),
+    s3_parts: z.array(S3PartSchema).min(1).max(10000)
+        .describe('The S3 parts of the asset'),
     s3_filename: z.string().min(2).max(255)
         .describe('The name of the asset'),
     content_type: z.string().min(5).max(255)
